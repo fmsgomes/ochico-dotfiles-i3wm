@@ -2,6 +2,20 @@
 
 Dotfiles completos de **i3wm + estética Caelestia Material 3** para **Ubuntu 24.04 LTS** (notebook com 2 monitores empilhados `HDMI` em cima / `eDP` embaixo, teclado ABNT2 `br` e GPU híbrida AMD + NVIDIA).
 
+## Preview
+
+### Desktop + Polybar Caelestia
+![Desktop](screenshots/01-desktop.jpg)
+
+### Launcher Frosted Glass (`Super + Z`)
+![Launcher Caelestia](screenshots/02-launcher.png)
+
+### Galeria Visual de Wallpapers + Tema Dinâmico (`Super + Shift + W`)
+![Galeria de Wallpapers](screenshots/03-wallpapers.png)
+
+### Tiling + Kitty Frosted Glass + Bordas GLSL Arredondadas + Dunst
+![Terminal e Notificações](screenshots/04-terminal-dashboard.png)
+
 ## Principais Recursos
 
 - **Paleta dinâmica Material 3 baseada no wallpaper (`config/i3/scripts/caelestia-theme.py`)**: extrai automaticamente o esquema de cores (Celestial Monochrome ou Material 3 Dark Tonal Spot) e sincroniza **i3, Polybar, Rofi, Dunst, Kitty e Firefox**.
