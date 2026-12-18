@@ -1,3 +1,7 @@
+<p align="right">
+  <strong>🇧🇷 Português</strong> | <a href="README.en.md">🇺🇸 English</a>
+</p>
+
 # ochico-dotfiles-i3wm
 
 Dotfiles completos de **i3wm + estética Caelestia Material 3** para **Ubuntu 24.04 LTS** (notebook com 2 monitores empilhados `HDMI` em cima / `eDP` embaixo, teclado ABNT2 `br` e GPU híbrida AMD + NVIDIA).
