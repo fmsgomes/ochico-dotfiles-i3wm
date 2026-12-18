@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Caelestia Tech Glass — Firefox 159 userChrome.css
+   Tailored for i3wm + Vertical Tabs + Picom frosted glass + Material 3 sync
+   ========================================================================== */
+
+@import url("caelestia-colors.css");
+
+:root {
+  --toolbar-bgcolor: var(--m3-surface) !important;
+  --toolbar-color: var(--m3-on-surface) !important;
+  --lwt-accent-color: var(--m3-surface) !important;
+  --lwt-text-color: var(--m3-on-surface) !important;
+  --toolbar-field-background-color: var(--m3-surface-container) !important;
+  --toolbar-field-color: var(--m3-on-surface) !important;
+  --toolbar-field-border-color: var(--m3-outline-variant) !important;
+  --toolbar-field-focus-background-color: var(--m3-surface-high) !important;
+  --toolbar-field-focus-border-color: var(--m3-primary) !important;
+  --arrowpanel-background: var(--m3-surface-low) !important;
+  --arrowpanel-color: var(--m3-on-surface) !important;
+  --arrowpanel-border-color: var(--m3-outline-variant) !important;
+  --sidebar-background-color: var(--m3-surface-low) !important;
+  --sidebar-text-color: var(--m3-on-surface) !important;
+  --sidebar-border-color: var(--m3-outline-variant) !important;
+  --tabpanel-background-color: var(--m3-surface) !important;
+  --tab-selected-bgcolor: var(--m3-surface-high) !important;
+  --tab-selected-textcolor: var(--m3-on-surface) !important;
+  --toolbarbutton-border-radius: 10px !important;
+  --tab-border-radius: 10px !important;
+  --arrowpanel-border-radius: 16px !important;
+  --urlbar-icon-border-radius: 8px !important;
+  font-family: "Rubik", "JetBrainsMono Nerd Font", sans-serif !important;
+}
+
+/* Remove redundant window min/max/close buttons on i3wm */
+.titlebar-buttonbox-container,
+.titlebar-spacer[type="pre-tabs"],
+.titlebar-spacer[type="post-tabs"] {
+  display: none !important;
+}
+
+/* Sleek, compact top navigation bar */
+#navigator-toolbox {
+  background: var(--m3-surface) !important;
+  border-bottom: 1px solid var(--m3-outline-variant) !important;
+}
+
+#nav-bar {
+  background: transparent !important;
+  padding: 4px 8px !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Futuristic pill URL bar with monospace URL & luminous focus glow */
+#urlbar-background {
+  background: var(--m3-surface-container) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  border-radius: 12px !important;
+  transition: background 150ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 180ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+#urlbar:hover #urlbar-background {
+  background: var(--m3-surface-high) !important;
+  border-color: var(--m3-outline) !important;
+}
+
+#urlbar[focused="true"] #urlbar-background,
+#urlbar[open] #urlbar-background {
+  background: var(--m3-surface-low) !important;
+  border-color: var(--m3-primary) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--m3-primary) 55%, transparent),
+              0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 16px !important;
+}
+
+#urlbar-input {
+  font-family: "JetBrainsMono Nerd Font", "Rubik", monospace !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* URL bar autocomplete results as clean Material 3 pills */
+.urlbarView-row {
+  border-radius: 10px !important;
+  margin-inline: 6px !important;
+  transition: background 120ms ease !important;
+}
+
+.urlbarView-row[selected] {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+}
+
+/* Toolbar icon buttons */
+toolbarbutton.toolbarbutton-1 {
+  transition: background 140ms ease, transform 120ms ease !important;
+}
+
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 10px !important;
+}
+
+toolbarbutton.toolbarbutton-1:hover > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1:hover > .toolbarbutton-badge-stack {
+  background: var(--m3-surface-high) !important;
+}
+
+/* ==========================================================================
+   Vertical Tabs Sidebar (Firefox native sidebar.verticalTabs = true)
+   ========================================================================== */
+#sidebar-main {
+  background: var(--m3-surface-low) !important;
+  border-right: 1px solid var(--m3-outline-variant) !important;
+}
+
+#vertical-tabs,
+#tabbrowser-tabs[orient="vertical"] {
+  background: transparent !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  transition: background 140ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 140ms ease,
+              box-shadow 160ms ease !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover:not([selected]) .tab-background {
+  background: var(--m3-surface-container) !important;
+  border-color: var(--m3-outline-variant) !important;
+}
+
+/* Active vertical tab: elevated pill + technological glowing accent indicator */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected="true"] .tab-background {
+  background: var(--m3-surface-high) !important;
+  border: 1px solid color-mix(in srgb, var(--m3-primary) 45%, var(--m3-outline-variant)) !important;
+  box-shadow: inset 3px 0 0 0 var(--m3-primary),
+              0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Also style horizontal tabs cleanly if ever toggled */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab .tab-background {
+  border-radius: 10px !important;
+  margin-block: 4px !important;
+  transition: background 140ms ease !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected="true"] .tab-background {
+  background: var(--m3-surface-high) !important;
+  border: 1px solid color-mix(in srgb, var(--m3-primary) 45%, var(--m3-outline-variant)) !important;
+  box-shadow: inset 0 -2px 0 0 var(--m3-primary) !important;
+}
+
+/* Subtle rounded frame around the web viewport */
+#tabbrowser-tabbox {
+  background: var(--m3-surface) !important;
+}
+
+#sidebar-box {
+  background: var(--m3-surface-low) !important;
+  border-right: 1px solid var(--m3-outline-variant) !important;
+}
+
+/* Floating rounded menus & popups */
+menupopup,
+panel {
+  --panel-background: var(--m3-surface-low) !important;
+  --panel-color: var(--m3-on-surface) !important;
+  --panel-border-color: var(--m3-outline-variant) !important;
+  --panel-border-radius: 16px !important;
+}
+
+/* Sleek floating status link preview pill */
+#statuspanel-label {
+  background: var(--m3-surface-container) !important;
+  color: var(--m3-primary) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  border-radius: 10px !important;
+  margin: 8px !important;
+  padding: 4px 10px !important;
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+  font-size: 11px !important;
+}
+
+/* Slimmer bookmarks toolbar when shown */
+#PersonalToolbar {
+  background: var(--m3-surface) !important;
+  border-top: 1px solid color-mix(in srgb, var(--m3-outline-variant) 50%, transparent) !important;
+  padding-block: 2px !important;
+}

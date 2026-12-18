@@ -1,0 +1,71 @@
+/* Caelestia Quick Dashboard / Control Center Theme for Rofi */
+@import "~/.config/caelestia/colors.rasi"
+
+* {
+    font:                       "Rubik 10.5";
+    background-color:           transparent;
+    text-color:                 @on-surface;
+}
+
+window {
+    transparency:               "real";
+    location:                   northeast;
+    anchor:                     northeast;
+    x-offset:                   -16px;
+    y-offset:                   56px;
+    width:                      380px;
+    border-radius:              22px;
+    border:                     1px solid;
+    border-color:               @outline-variant;
+    background-color:           @surface;
+}
+
+mainbox {
+    spacing:                    12px;
+    padding:                    18px;
+    background-color:           transparent;
+    children:                   [ "message", "listview" ];
+}
+
+message {
+    padding:                    14px 16px;
+    border-radius:              16px;
+    border:                     1px solid;
+    border-color:               @outline-variant;
+    background-color:           @surface-container;
+}
+
+textbox {
+    text-color:                 @on-surface;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}
+
+listview {
+    columns:                    1;
+    lines:                      8;
+    cycle:                      true;
+    spacing:                    6px;
+    background-color:           transparent;
+}
+
+element {
+    padding:                    10px 14px;
+    border-radius:              14px;
+    background-color:           @surface-container;
+    text-color:                 @on-surface;
+    cursor:                     pointer;
+}
+
+element selected.normal {
+    background-color:           @primary;
+    text-color:                 @on-primary;
+}
+
+element-text {
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+    cursor:                     inherit;
+    background-color:           transparent;
+    text-color:                 inherit;
+}

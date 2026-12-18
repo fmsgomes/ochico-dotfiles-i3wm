@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Caelestia Material 3
+Description=Frosted glass Material 3 dark login theme inspired by Caelestia Shell
+Author=ochico
+Copyright=(c) 2026
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=caelestia
+Theme-API=2.0
+QtVersion=5

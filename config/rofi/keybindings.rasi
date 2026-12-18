@@ -1,0 +1,91 @@
+@import "~/.config/caelestia/colors.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    width: 820px;
+    border: 1px solid;
+    border-radius: 16px;
+    border-color: @outline-variant;
+    background-color: @surface;
+}
+
+mainbox {
+    spacing: 14px;
+    padding: 20px;
+    background-color: transparent;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    spacing: 10px;
+    padding: 10px 14px;
+    border: 0px 0px 0px 3px;
+    border-radius: 10px;
+    border-color: @primary;
+    background-color: @surface-container;
+    text-color: @on-surface;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: inherit;
+    text-color: @primary;
+}
+
+entry {
+    background-color: inherit;
+    text-color: @on-surface;
+    placeholder: "Filtrar atalhos Caelestia / i3 (Esc para fechar)...";
+    placeholder-color: @on-surface-variant;
+}
+
+listview {
+    columns: 1;
+    lines: 20;
+    cycle: true;
+    scrollbar: true;
+    fixed-height: true;
+    spacing: 4px;
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+scrollbar {
+    handle-width: 4px;
+    handle-color: @primary;
+    background-color: @surface-container;
+}
+
+element {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+element selected.normal {
+    background-color: @surface-high;
+    text-color: @primary;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+}

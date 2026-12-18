@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Caelestia Tech Glass — Firefox userContent.css
+   Futuristic minimal dark New Tab, internal pages & sleek thin scrollbars
+   ========================================================================== */
+
+@import url("caelestia-colors.css");
+
+/* Technological New Tab & Home page */
+@-moz-document url("about:home"), url("about:newtab"), url("about:blank") {
+  body,
+  html {
+    background-color: var(--m3-surface) !important;
+    background-image:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--m3-primary) 10%, transparent) 0%, transparent 55%),
+      radial-gradient(color-mix(in srgb, var(--m3-outline-variant) 42%, transparent) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 24px 24px !important;
+    color: var(--m3-on-surface) !important;
+    font-family: "Rubik", sans-serif !important;
+  }
+
+  /* Pill-shaped futuristic search bar */
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input {
+    background-color: var(--m3-surface-container) !important;
+    border: 1px solid var(--m3-outline-variant) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    color: var(--m3-on-surface) !important;
+    font-family: "JetBrainsMono Nerd Font", "Rubik", monospace !important;
+    transition: border-color 160ms ease, box-shadow 180ms ease, transform 150ms ease !important;
+  }
+
+  .search-wrapper .search-handoff-button:hover,
+  .search-wrapper input:focus {
+    border-color: var(--m3-primary) !important;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--m3-primary) 45%, transparent),
+                0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* Rounded Material 3 shortcut tiles */
+  .top-site-outer .tile {
+    background-color: var(--m3-surface-container) !important;
+    border: 1px solid var(--m3-outline-variant) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 150ms cubic-bezier(0.2, 0, 0, 1),
+                border-color 150ms ease,
+                background-color 150ms ease !important;
+  }
+
+  .top-site-outer:hover .tile {
+    background-color: var(--m3-surface-high) !important;
+    border-color: var(--m3-primary) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .top-site-outer .title {
+    color: var(--m3-on-surface-variant) !important;
+    font-size: 12px !important;
+  }
+
+  /* Hide Firefox wordmark clutter for clean tech look */
+  .logo-and-wordmark {
+    opacity: 0.85 !important;
+  }
+}
+
+/* Harmonized dark internal pages */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config"), url-prefix("about:privatebrowsing") {
+  :root {
+    --in-content-page-background: var(--m3-surface) !important;
+    --in-content-box-background: var(--m3-surface-container) !important;
+    --in-content-box-border-color: var(--m3-outline-variant) !important;
+    --in-content-primary-button-background: var(--m3-primary) !important;
+    --in-content-primary-button-text-color: var(--m3-on-primary) !important;
+    --in-content-accent-color: var(--m3-primary) !important;
+  }
+}
+
+/* Thin sleek scrollbars globally */
+* {
+  scrollbar-width: thin !important;
+}
+
+/* ==========================================================================
+   WhatsApp Web Lightweight Mode (reduces GPU/WebRender repaints & DOM lag)
+   ========================================================================== */
+@-moz-document domain("web.whatsapp.com") {
+  /* Kill expensive backdrop-filter blurs & continuous transitions/animations */
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  /* Isolate chat rows & message bubbles so scrolling avoids full-page reflows */
+  div[role="listitem"],
+  div[role="row"],
+  div[data-id] {
+    contain: layout style !important;
+    box-shadow: none !important;
+  }
+}
